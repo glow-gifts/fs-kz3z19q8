@@ -39,6 +39,7 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
   <h1>ファスティングのステップ配信<br>かんたん登録</h1>
   <p class="lead">アンケートをコピーして、URLを貼って、エルメでボタンを1回押すだけ。<br>ファスティングサポートのLINE配信（13パターン・全269通）が、自分のエルメにまとめて入ります。</p>
   <div class="pc">💻 パソコンの <b>Google Chrome</b> で開いてください（スマホではできません）</div>
+  <p class="small">もう配信を入れ終わった人は 👉 <a href="#tag" style="color:var(--pink);font-weight:700">5 タグをつけるだけで配信を始められるようにする</a></p>
 
   <section class="step">
     <h2><span class="num">1</span>アンケートを自分用にコピー</h2>
@@ -98,6 +99,31 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
     </ul>
     <p class="small">※ 途中で止まったときは、画面の案内どおりにすれば続きから作れます。ボタンを何回も押さないでね。</p>
   </section>
+
+  <section class="step" id="tag">
+    <h2><span class="num">5</span>タグをつけるだけで配信を始められるようにする</h2>
+    <p>13本のステップ配信それぞれに、<b>同じ名前のタグ</b>を作ります。このあとは、<b>1:1チャットでお客様にタグをつけるだけ</b>で、その配信が1日目からはじまります。</p>
+    <p class="small">手順1〜4（配信の登録）が終わっている人だけ。1回やれば大丈夫です。</p>
+    <div class="bm-area" style="display:block">
+      <a class="bm" id="bmTag" href="#" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">エルメにタグ設定</a>
+      <p class="small" style="margin:12px 0 0">↑ これを上のブックマークバーへ引っぱる</p>
+    </div>
+    <details>
+      <summary>ドラッグがうまくいかないとき</summary>
+      <ol>
+        <li><button class="btn sub" id="copyTag" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
+        <li>ブックマークバーで右クリック →「ページを追加」</li>
+        <li>名前に「エルメにタグ設定」、URLの欄にコピーしたものを貼り付けて保存</li>
+      </ol>
+    </details>
+    <ol>
+      <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインして、配信を入れたLINEアカウントを選ぶ</li>
+      <li>左メニューの「<b>ステップ配信</b>」を開いて、ブックマークバーの「<b>エルメにタグ設定</b>」を押す</li>
+      <li>登録先のアカウント名を確認して「<b>設定をはじめる</b>」（1分くらい）</li>
+    </ol>
+    <p><b>使うとき</b>：1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ <b>「ファスティング配信開始」フォルダ</b>から、お客様のコースのタグにチェック →「内容を保存」。すぐに1日目が届きます。</p>
+    <p class="small">※ 1人のお客様につき、同じタグで始まるのは1回だけです（エルメの無料プランの仕様）。2回目のファスティングの方は「ステップ配信」から手で始めてね。<br>※ もう一度押しても、同じタグが2つできることはありません。</p>
+  </section>
 </div>
 
 <script>
@@ -124,6 +150,11 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
     s3.classList.remove('locked');s4.classList.remove('locked');area.style.display='block';
   }
   input.addEventListener('input',check);
+  var tagCode="javascript:(function(){var s=document.createElement('script');s.src='https://glow-gifts.github.io/fs-kz3z19q8/tag-installer.js?v='+Date.now();document.body.appendChild(s);})();";
+  document.getElementById('bmTag').setAttribute('href',tagCode);
+  document.getElementById('copyTag').addEventListener('click',function(){
+    navigator.clipboard.writeText(tagCode).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',tagCode)});
+  });
   document.getElementById('copyBm').addEventListener('click',function(){
     if(!code)return;
     navigator.clipboard.writeText(code).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',code)});
