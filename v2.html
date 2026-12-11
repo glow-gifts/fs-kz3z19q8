@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ステップ配信かんたん登録</title>
+<style>
+:root{--bg:#fff8fa;--card:#fff;--ink:#3a2e35;--sub:#7a6871;--pink:#e75a87;--pinkbg:#fdeaf0;--line:#f1dde5;--ok:#2e9b6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 24px}
+.pc{background:#fff3cd;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 18px}
+.step h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.step p,.step li{font-size:15px}
+.step ol{padding-left:1.3em;margin:8px 0}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.sub{background:#fff;color:var(--pink);border:2px solid var(--pink)}
+input[type=url]{width:100%;font-size:15px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;margin:6px 0}
+input[type=url]:focus{outline:none;border-color:var(--pink)}
+.msg{font-size:14px;margin-top:4px;min-height:1.6em}
+.msg.ng{color:#c0392b}.msg.ok{color:var(--ok)}
+.bm-area{display:none;text-align:center;background:var(--pinkbg);border-radius:14px;padding:20px 14px;margin-top:12px}
+.bm{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px;font-size:16px;cursor:grab;box-shadow:0 4px 0 #c94170}
+.small{font-size:13px;color:var(--sub)}
+.kbd{display:inline-block;border:1px solid #ccc;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:13px;background:#fff}
+.locked{opacity:.45;pointer-events:none}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--pink);font-weight:700}
+.done{background:#eaf7f0;border-color:#cbeedb}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ファスティングのステップ配信<br>かんたん登録</h1>
+  <p class="lead">アンケートをコピーして、URLを貼って、エルメでボタンを1回押すだけ。<br>ファスティングサポートのLINE配信（13パターン・全269通）が自分のエルメに入って、<b>タグをつけるだけで配信が始まる設定</b>まで一気に終わります。</p>
+  <p class="small" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px">🆕 <b>2026年12月 新しい版になりました</b>（冊子の呼び方・お魚・食べる量などを修正）。新しい版の配信は「<b>クロードコード2_</b>」で始まります。<br>前の版（クロードコード_）を入れた人は、新しい版を入れたあと 👉 <a href="#cleanup" style="color:var(--pink);font-weight:700">6 古い配信を消す</a></p>
+  <div class="pc">💻 パソコンの <b>Google Chrome</b> で開いてください（スマホではできません）</div>
+
+  <section class="step">
+    <h2><span class="num">1</span>アンケートを自分用にコピー</h2>
+    <p>ファスティング後に送る「アンケート（Googleフォーム）」を、自分のGoogleアカウントにコピーします。</p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/1RH9FzJa12KweS_xE7hQA9JXQ5O8ZbWyjsMWJy1wvH7E/copy" target="_blank" rel="noopener">アンケートをコピーする</a></p>
+    <ol>
+      <li>開いた画面で「<b>コピーを作成</b>」を押す</li>
+      <li>コピーしたフォームの右上「<b>公開</b>」を押して公開する</li>
+      <li>右上の <b>🔗（くさりのマーク）</b> を押す →「回答者へのリンクをコピー」の右下にある「<b>コピー</b>」を押す</li>
+    </ol>
+    <p class="small">※ コピーしたフォームの回答は、あなたにだけ届きます。</p>
+  </section>
+
+  <section class="step" id="s2">
+    <h2><span class="num">2</span>コピーしたURLを貼る</h2>
+    <p>手順1でコピーしたURLを、ここに貼り付けてください。</p>
+    <input type="url" id="form" placeholder="https://docs.google.com/forms/d/e/…/viewform" autocomplete="off">
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="step locked" id="s3">
+    <h2><span class="num">3</span>ボタンをブックマークバーに置く</h2>
+    <p>下のピンクのボタンを、マウスで<b>ブックマークバーまでドラッグ</b>してください。</p>
+    <p class="small">ブックマークバーが見えないときは <span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>（Windowsは <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>）で出てきます。</p>
+    <div class="bm-area" id="bmArea">
+      <a class="bm" id="bm" href="#" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">エルメに一括セット</a>
+      <p class="small" style="margin:12px 0 0">↑ これを上のブックマークバーへ引っぱる</p>
+    </div>
+    <details>
+      <summary>ドラッグがうまくいかないとき</summary>
+      <ol>
+        <li><button class="btn sub" id="copyBm" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
+        <li>ブックマークバーで右クリック →「ページを追加」</li>
+        <li>名前に「エルメに一括セット」、URLの欄にコピーしたものを貼り付けて保存</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="step locked" id="s4">
+    <h2><span class="num">4</span>エルメで押す</h2>
+    <ol>
+      <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインする</li>
+      <li>配信を入れたいLINEアカウントを選んで、左メニューの「<b>ステップ配信</b>」を開く</li>
+      <li>ブックマークバーの「<b>エルメに一括セット</b>」を押す</li>
+      <li>出てきた画面で登録先のアカウント名を確認して「<b>セットをはじめる</b>」</li>
+    </ol>
+    <p>5〜10分ほどで、配信13本とタグ13個がぜんぶできます。終わるまで画面は閉じずに待っていてね☕</p>
+  </section>
+
+  <section class="step done">
+    <h2><span class="num" style="background:var(--ok)">✓</span>終わったら確認</h2>
+    <ul>
+      <li>「ステップ配信」の一覧に <b>「クロードコード2_」で始まる13本</b> ができています（例：クロードコード2_3日_7日前＝本番3日間・準備食7日前スタート）</li>
+      <li>「タグ管理」の <b>「ファスティング配信開始」フォルダ</b> に、同じ名前のタグが13個できています</li>
+      <li>セットしただけでは、まだ誰にも届きません</li>
+      <li>1日目はステップ開始直後、2日目以降は毎朝7時に届きます（前日スタート版の1日目は、開始直後・12時・20時）</li>
+    </ul>
+    <p class="small">※ 途中で止まったときは、画面の案内どおりにすれば続きから作れます。ボタンを何回も押さないでね。</p>
+  </section>
+
+  <section class="step" id="tag">
+    <h2><span class="num">5</span>お客様の配信をはじめる（タグをつけるだけ）</h2>
+    <p>1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ <b>「ファスティング配信開始」フォルダ</b>から、お客様のコース（3日・5日・7日・ワンデー）と準備食の開始日（7日前・5日前・3日前・前日）に合うタグにチェック →「内容を保存」。すぐに1日目が届きます。</p>
+    <p><b>2回目のファスティング</b>：同じタグを一度<b>外して「内容を保存」→ もう一度つけて「内容を保存」</b>。つけ直すと1日目からもう一度届きます。</p>
+    <p class="small">※ 1人のお客様が同時に入れるステップ配信は1つだけです。タグで配信をはじめると、それまで入っていた別のステップ配信は止まります。<br>※ スクショつきのくわしい手順は<a href="https://claude.ai/artifact/YEBcvyGeYku5TqDejYGhmd" target="_blank" rel="noopener">講座テキスト</a>の「ファスティング配信」の章にあります。</p>
+  </section>
+
+  <section class="step" id="cleanup" style="border:2px solid #d9534f">
+    <h2><span class="num" style="background:#d9534f">6</span>前の版の配信を消す（前の版を入れた人だけ）</h2>
+    <div style="background:#fdecea;border-radius:12px;padding:12px 14px;color:#8a1f1a;font-size:15px;line-height:1.8">
+      ⚠️ <b>今、前の版の配信（クロードコード_）でファスティング中のお客様がいる人は、まだ押さないでください。</b><br>
+      消すと、そのお客様への配信が<b>途中で止まって</b>、続きが届かなくなります。<br>
+      そのお客様の配信が<b>最後まで終わってから</b>押してね。
+    </div>
+    <p>前の版の「<b>クロードコード_</b>」で始まる配信13本と、同じ名前のタグを、まとめて消すボタンです。新しい版（クロードコード2_）は消えません。</p>
+    <p class="small">※ 念のため、配信中のお客様が1人でもいる配信は、ボタンを押しても自動で残すようにしてあります。押すと、消す前に「どれを消して、どれを残すか」の一覧が出ます。</p>
+    <div class="bm-area" style="display:block;background:#fdecea">
+      <a class="bm" id="bmClean" href="#" style="background:#d9534f;box-shadow:0 4px 0 #a94442" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">古い配信を消す</a>
+      <p class="small" style="margin:12px 0 0">↑ これを上のブックマークバーへ引っぱる</p>
+    </div>
+    <details>
+      <summary>ドラッグがうまくいかないとき</summary>
+      <ol>
+        <li><button class="btn sub" id="copyClean" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
+        <li>ブックマークバーで右クリック →「ページを追加」</li>
+        <li>名前に「古い配信を消す」、URLの欄にコピーしたものを貼り付けて保存</li>
+      </ol>
+    </details>
+    <ol>
+      <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインして、前の版を入れたLINEアカウントを選ぶ</li>
+      <li>左メニューの「<b>ステップ配信</b>」を開いて、ブックマークバーの「<b>古い配信を消す</b>」を押す</li>
+      <li>一覧で「消します／残します」を確認 → 「今ファスティング中のお客様はいません」にチェック →「<b>古い配信を消す</b>」</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+(function(){
+  var SCRIPT='https://glow-gifts.github.io/fs-kz3z19q8/fs-setup.js';
+  var input=document.getElementById('form'),msg=document.getElementById('msg');
+  var s3=document.getElementById('s3'),s4=document.getElementById('s4'),area=document.getElementById('bmArea'),bm=document.getElementById('bm');
+  var code='';
+  function build(url){
+    return "javascript:(function(){window.__FS_FORM=decodeURIComponent('"+encodeURIComponent(url).replace(/'/g,'%27')+"');var s=document.createElement('script');s.src='"+SCRIPT+"?v='+Date.now();document.body.appendChild(s);})();";
+  }
+  function check(){
+    var v=input.value.trim();
+    s3.classList.add('locked');s4.classList.add('locked');area.style.display='none';msg.className='msg';
+    if(!v){msg.textContent='';return}
+    if(/docs\.google\.com\/forms\/d\/[^\/]+\/(edit|copy)/.test(v)&&!/\/forms\/d\/e\//.test(v)){
+      msg.className='msg ng';msg.textContent='これは編集用のURLです。フォーム右上の🔗マーク →「コピー」で出てくるURLを貼ってね。';return}
+    if(v.indexOf('1RH9FzJa12KweS_xE7hQA9JXQ5O8ZbWyjsMWJy1wvH7E')>=0){
+      msg.className='msg ng';msg.textContent='これはコピー元のURLです。手順1で自分用にコピーしたフォームのURLを貼ってね。';return}
+    if(!/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)\S+$/.test(v)){
+      msg.className='msg ng';msg.textContent='GoogleフォームのURLではないみたい。「https://docs.google.com/forms/…」か「https://forms.gle/…」で始まるURLを貼ってね。';return}
+    msg.className='msg ok';msg.textContent='OK！手順3に進んでね👇';
+    code=build(v);bm.setAttribute('href',code);
+    s3.classList.remove('locked');s4.classList.remove('locked');area.style.display='block';
+  }
+  input.addEventListener('input',check);
+  var cleanCode="javascript:(function(){var s=document.createElement('script');s.src='https://glow-gifts.github.io/fs-kz3z19q8/fs-cleanup.js?v='+Date.now();document.body.appendChild(s);})();";
+  document.getElementById('bmClean').setAttribute('href',cleanCode);
+  document.getElementById('copyClean').addEventListener('click',function(){
+    navigator.clipboard.writeText(cleanCode).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',cleanCode)});
+  });
+  document.getElementById('copyBm').addEventListener('click',function(){
+    if(!code)return;
+    navigator.clipboard.writeText(code).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',code)});
+  });
+})();
+</script>
+</body>
+</html>
