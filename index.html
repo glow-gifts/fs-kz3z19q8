@@ -37,9 +37,9 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
 <body>
 <div class="wrap">
   <h1>ファスティングのステップ配信<br>かんたん登録</h1>
-  <p class="lead">アンケートをコピーして、URLを貼って、エルメでボタンを1回押すだけ。<br>ファスティングサポートのLINE配信（13パターン・全269通）が、自分のエルメにまとめて入ります。</p>
+  <p class="lead">アンケートをコピーして、URLを貼って、エルメでボタンを1回押すだけ。<br>ファスティングサポートのLINE配信（13パターン・全269通）が自分のエルメに入って、<b>タグをつけるだけで配信が始まる設定</b>まで一気に終わります。</p>
+  <p class="small" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px">🆕 <b>2026年12月 新しい版になりました</b>（冊子の呼び方・お魚・食べる量などを修正）。新しい版の配信は「<b>クロードコード2_</b>」で始まります。<br>前の版（クロードコード_）を入れた人は、新しい版を入れたあと 👉 <a href="#cleanup" style="color:var(--pink);font-weight:700">6 古い配信を消す</a></p>
   <div class="pc">💻 パソコンの <b>Google Chrome</b> で開いてください（スマホではできません）</div>
-  <p class="small">もう配信を入れ終わった人は 👉 <a href="#tag" style="color:var(--pink);font-weight:700">5 タグをつけるだけで配信を始められるようにする</a></p>
 
   <section class="step">
     <h2><span class="num">1</span>アンケートを自分用にコピー</h2>
@@ -65,7 +65,7 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
     <p>下のピンクのボタンを、マウスで<b>ブックマークバーまでドラッグ</b>してください。</p>
     <p class="small">ブックマークバーが見えないときは <span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>（Windowsは <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>）で出てきます。</p>
     <div class="bm-area" id="bmArea">
-      <a class="bm" id="bm" href="#" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">エルメに配信登録</a>
+      <a class="bm" id="bm" href="#" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">エルメに一括セット</a>
       <p class="small" style="margin:12px 0 0">↑ これを上のブックマークバーへ引っぱる</p>
     </div>
     <details>
@@ -73,7 +73,7 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
       <ol>
         <li><button class="btn sub" id="copyBm" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
         <li>ブックマークバーで右クリック →「ページを追加」</li>
-        <li>名前に「エルメに配信登録」、URLの欄にコピーしたものを貼り付けて保存</li>
+        <li>名前に「エルメに一括セット」、URLの欄にコピーしたものを貼り付けて保存</li>
       </ol>
     </details>
   </section>
@@ -83,53 +83,69 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
     <ol>
       <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインする</li>
       <li>配信を入れたいLINEアカウントを選んで、左メニューの「<b>ステップ配信</b>」を開く</li>
-      <li>ブックマークバーの「<b>エルメに配信登録</b>」を押す</li>
-      <li>出てきた画面で登録先のアカウント名を確認して「<b>登録をはじめる</b>」</li>
+      <li>ブックマークバーの「<b>エルメに一括セット</b>」を押す</li>
+      <li>出てきた画面で登録先のアカウント名を確認して「<b>セットをはじめる</b>」</li>
     </ol>
-    <p>5〜10分ほどで完了します。終わるまで画面は閉じずに待っていてね☕</p>
+    <p>5〜10分ほどで、配信13本とタグ13個がぜんぶできます。終わるまで画面は閉じずに待っていてね☕</p>
   </section>
 
   <section class="step done">
     <h2><span class="num" style="background:var(--ok)">✓</span>終わったら確認</h2>
     <ul>
-      <li>「ステップ配信」の一覧に <b>「クロードコード_」で始まる13本</b> ができています</li>
-      <li>お客様のコース（3日・5日・7日・ワンデー）と準備食の開始日（7日前・5日前・3日前・前日）に合うものを選んで、友だちを登録すると配信が始まります</li>
-      <li>登録しただけでは、まだ誰にも届きません</li>
+      <li>「ステップ配信」の一覧に <b>「クロードコード2_」で始まる13本</b> ができています（例：クロードコード2_3日_7日前＝本番3日間・準備食7日前スタート）</li>
+      <li>「タグ管理」の <b>「ファスティング配信開始」フォルダ</b> に、同じ名前のタグが13個できています</li>
+      <li>セットしただけでは、まだ誰にも届きません</li>
       <li>1日目はステップ開始直後、2日目以降は毎朝7時に届きます（前日スタート版の1日目は、開始直後・12時・20時）</li>
     </ul>
     <p class="small">※ 途中で止まったときは、画面の案内どおりにすれば続きから作れます。ボタンを何回も押さないでね。</p>
   </section>
 
   <section class="step" id="tag">
-    <h2><span class="num">5</span>タグをつけるだけで配信を始められるようにする</h2>
-    <p>13本のステップ配信それぞれに、<b>同じ名前のタグ</b>を作ります。このあとは、<b>1:1チャットでお客様にタグをつけるだけ</b>で、その配信が1日目からはじまります。</p>
-    <p class="small">手順1〜4（配信の登録）が終わっている人だけ。1回やれば大丈夫です。</p>
-    <div class="bm-area" style="display:block">
-      <a class="bm" id="bmTag" href="#" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">エルメにタグ設定</a>
+    <h2><span class="num">5</span>お客様の配信をはじめる（タグをつけるだけ）</h2>
+    <p>1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ <b>「ファスティング配信開始」フォルダ</b>から、お客様のコース（3日・5日・7日・ワンデー）と準備食の開始日（7日前・5日前・3日前・前日）に合うタグにチェック →「内容を保存」。すぐに1日目が届きます。</p>
+    <p><b>2回目のファスティング</b>：同じタグを一度<b>外して「内容を保存」→ もう一度つけて「内容を保存」</b>。つけ直すと1日目からもう一度届きます。</p>
+    <p class="small">※ 1人のお客様が同時に入れるステップ配信は1つだけです。タグで配信をはじめると、それまで入っていた別のステップ配信は止まります。<br>※ スクショつきのくわしい手順は<a href="https://claude.ai/artifact/YEBcvyGeYku5TqDejYGhmd" target="_blank" rel="noopener">講座テキスト</a>の「ファスティング配信」の章にあります。</p>
+  </section>
+
+  <section class="step" id="cleanup" style="border:2px solid #d9534f">
+    <h2><span class="num" style="background:#d9534f">6</span>前の版の配信を消す（前の版を入れた人だけ）</h2>
+    <div style="background:#fdecea;border-radius:12px;padding:12px 14px;color:#8a1f1a;font-size:15px;line-height:1.8">
+      ⚠️ <b>今、前の版の配信（クロードコード_）でファスティング中のお客様がいる人は、まだ押さないでください。</b><br>
+      消すと、そのお客様への配信が<b>途中で止まって</b>、続きが届かなくなります。<br>
+      そのお客様の配信が<b>最後まで終わってから</b>押してね。
+    </div>
+    <p>前の版の「<b>クロードコード_</b>」で始まる配信13本と、同じ名前のタグを、まとめて消すボタンです。新しい版（クロードコード2_）は消えません。</p>
+    <p class="small">※ 念のため、配信中のお客様が1人でもいる配信は、ボタンを押しても自動で残すようにしてあります。押すと、消す前に「どれを消して、どれを残すか」の一覧が出ます。</p>
+    <div class="bm-area" style="display:block;background:#fdecea">
+      <a class="bm" id="bmClean" href="#" style="background:#d9534f;box-shadow:0 4px 0 #a94442" onclick="alert('このボタンは押すのではなく、ブックマークバーへドラッグしてください🙏');return false;">古い配信を消す</a>
       <p class="small" style="margin:12px 0 0">↑ これを上のブックマークバーへ引っぱる</p>
     </div>
     <details>
       <summary>ドラッグがうまくいかないとき</summary>
       <ol>
-        <li><button class="btn sub" id="copyTag" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
+        <li><button class="btn sub" id="copyClean" type="button" style="padding:6px 14px;font-size:13px">ボタンの中身をコピー</button> を押す</li>
         <li>ブックマークバーで右クリック →「ページを追加」</li>
-        <li>名前に「エルメにタグ設定」、URLの欄にコピーしたものを貼り付けて保存</li>
+        <li>名前に「古い配信を消す」、URLの欄にコピーしたものを貼り付けて保存</li>
       </ol>
     </details>
+    <h3 style="margin:22px 0 6px;font-size:17px;color:#8a1f1a">ブックマークバーに追加したら、やること</h3>
     <ol>
-      <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインして、配信を入れたLINEアカウントを選ぶ</li>
-      <li>左メニューの「<b>ステップ配信</b>」を開いて、ブックマークバーの「<b>エルメにタグ設定</b>」を押す</li>
-      <li>登録先のアカウント名を確認して「<b>設定をはじめる</b>」（1分くらい）</li>
+      <li><a href="https://step.lme.jp/" target="_blank" rel="noopener">エルメ</a>にログインして、右上で<b>前の版を入れたLINEアカウント</b>を選ぶ</li>
+      <li>左メニューの「<b>ステップ配信</b>」を開く</li>
+      <li>その画面のまま、ブックマークバーの「<b>古い配信を消す</b>」を押す → 真ん中に白い画面が出る</li>
+      <li>一番上の「<b>対象のアカウント</b>」が、消したいアカウントか確認する</li>
+      <li>一覧を見る：<b>「消します」</b>は消える配信、<b>「残します（配信中）」</b>はお客様がいるので消さない配信</li>
+      <li>大丈夫なら「<b>今ファスティング中のお客様はいません。消してOKです。</b>」にチェックを入れる</li>
+      <li>赤い「<b>古い配信を消す</b>」ボタンを押す → 「本当に消しますか？」と出たら「<b>OK</b>」</li>
+      <li>「<b>完了しました 🧹</b>」と出たら終わり。「閉じて一覧を見る」を押すと、クロードコード_の配信が消えているのを確認できます</li>
     </ol>
-    <p><b>使うとき</b>：1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ <b>「ファスティング配信開始」フォルダ</b>から、お客様のコースのタグにチェック →「内容を保存」。すぐに1日目が届きます。</p>
-    <p><b>2回目のファスティング</b>：同じタグを一度<b>外して「内容を保存」→ もう一度つけて「内容を保存」</b>。つけ直すと1日目からもう一度届きます。</p>
-    <p class="small">※ 1人のお客様が同時に入れるステップ配信は1つだけです。タグで配信をはじめると、それまで入っていた別のステップ配信は止まります。<br>※ ボタンはもう一度押しても、同じタグが2つできることはありません。<br>※ スクショつきのくわしい手順は<a href="https://claude.ai/artifact/YEBcvyGeYku5TqDejYGhmd" target="_blank" rel="noopener">講座テキスト</a>の「ファスティング配信」の章にあります。</p>
+    <p class="small">※ やめたいときは、チェックを入れずに「閉じる」を押せば何も消えません。<br>※ 「残します（配信中）」があった人は、そのお客様の配信が終わってから、もう一度押せば消せます。<br>※ 途中で止まったら、もう一度押せば残っている分だけ消します。</p>
   </section>
 </div>
 
 <script>
 (function(){
-  var SCRIPT='https://glow-gifts.github.io/fs-kz3z19q8/installer.js';
+  var SCRIPT='https://glow-gifts.github.io/fs-kz3z19q8/fs-setup.js';
   var input=document.getElementById('form'),msg=document.getElementById('msg');
   var s3=document.getElementById('s3'),s4=document.getElementById('s4'),area=document.getElementById('bmArea'),bm=document.getElementById('bm');
   var code='';
@@ -151,10 +167,10 @@ summary{cursor:pointer;color:var(--pink);font-weight:700}
     s3.classList.remove('locked');s4.classList.remove('locked');area.style.display='block';
   }
   input.addEventListener('input',check);
-  var tagCode="javascript:(function(){var s=document.createElement('script');s.src='https://glow-gifts.github.io/fs-kz3z19q8/tag-installer.js?v='+Date.now();document.body.appendChild(s);})();";
-  document.getElementById('bmTag').setAttribute('href',tagCode);
-  document.getElementById('copyTag').addEventListener('click',function(){
-    navigator.clipboard.writeText(tagCode).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',tagCode)});
+  var cleanCode="javascript:(function(){var s=document.createElement('script');s.src='https://glow-gifts.github.io/fs-kz3z19q8/fs-cleanup.js?v='+Date.now();document.body.appendChild(s);})();";
+  document.getElementById('bmClean').setAttribute('href',cleanCode);
+  document.getElementById('copyClean').addEventListener('click',function(){
+    navigator.clipboard.writeText(cleanCode).then(function(){alert('コピーしました。ブックマークのURL欄に貼り付けてね。')},function(){prompt('これをコピーしてね',cleanCode)});
   });
   document.getElementById('copyBm').addEventListener('click',function(){
     if(!code)return;
