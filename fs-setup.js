@@ -1,5 +1,5 @@
 /* ファスティング ステップ配信 ワンクリック一括セット（新しい版・エルメの画面で動く）
-   1) ステップ配信13本（クロードコード2_〜）をまとめて登録
+   1) ステップ配信13本（クロードコード2_〜）を「ファスティング中配信」フォルダにまとめて登録
    2) それぞれに同じ名前のタグを作り「タグがついたらその配信を開始」を設定
    何回押しても、できている分は飛ばして続きからやる（重複しない） */
 (function () {
@@ -7,6 +7,7 @@
   var DATA_FILE = 'data2.json';
   var PREFIX = 'クロードコード2_';
   var FOLDER = 'ファスティング配信開始';
+  var SC_FOLDER = 'ファスティング中配信'; // ステップ配信をまとめるフォルダ
   if (document.getElementById('fsx-panel')) return;
 
   if (['step.lme.jp', 's.lmes.jp'].indexOf(location.host) < 0) {
@@ -82,8 +83,25 @@
   }
 
   // 1) ステップ配信の登録
+  // ステップ配信のフォルダ（なければ作る）
+  var scFolderId = null;
+  async function scenarioFolder() {
+    if (scFolderId) return scFolderId;
+    function find(list) { return (list || []).filter(function (f) { return f && f.name === SC_FOLDER; })[0]; }
+    var j = await post('/ajax/get-list-scenario', { folder_id: 0, per_page: 1, page: 1 });
+    var f = find(j && j.list_folder);
+    if (!f) {
+      var c = await post('/ajax/scenario/create-folder', { folder_name: SC_FOLDER, folder_id: '' });
+      f = find(c && c.list_folder);
+      if (!f) { j = await post('/ajax/get-list-scenario', { folder_id: 0, per_page: 1, page: 1 }); f = find(j && j.list_folder); }
+      if (!f) throw new Error('ステップ配信のフォルダ「' + SC_FOLDER + '」を作れませんでした');
+    }
+    scFolderId = f.id;
+    return scFolderId;
+  }
   async function createScenario(name) {
-    var r = await post('/basic/scenario/store-scenario/store', { name: name, select_folder_create: '0', botIdCurrent: BOT });
+    var fid = await scenarioFolder();
+    var r = await post('/basic/scenario/store-scenario/store', { name: name, select_folder_create: String(fid), botIdCurrent: BOT });
     if (!r.success) throw new Error('ステップ配信を作れませんでした：' + JSON.stringify(r).slice(0, 200));
     return r.scenarioId;
   }
@@ -231,7 +249,7 @@
       bar.style.width = '90%';
       var nTags = await setupTags(N);
       bar.style.width = '100%';
-      log.textContent = 'ぜんぶ完了しました 🎉\n・「ステップ配信」の一覧に「' + PREFIX + '」で始まる配信が ' + N + ' 本\n・「タグ管理」の「' + FOLDER + '」フォルダに、同じ名前のタグが ' + nTags + ' 個\n\n使い方：1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ お客様のコースのタグにチェック →「内容を保存」。すぐに1日目が届きます。';
+      log.textContent = 'ぜんぶ完了しました 🎉\n・「ステップ配信」の「' + SC_FOLDER + '」フォルダに「' + PREFIX + '」で始まる配信が ' + N + ' 本\n・「タグ管理」の「' + FOLDER + '」フォルダに、同じ名前のタグが ' + nTags + ' 個\n\n使い方：1:1チャットでお客様を開く → 右の🏷（タグ）→「…」→ お客様のコースのタグにチェック →「内容を保存」。すぐに1日目が届きます。';
       go.style.display = 'none'; closeBtn.textContent = '閉じてタグを見る';
       closeBtn.onclick = function () { location.href = '/basic/tag'; };
     } catch (e) {
